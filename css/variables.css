@@ -1,0 +1,116 @@
+/* ============================================================
+   DESIGN TOKENS — Smart Academic Calendar
+   ============================================================ */
+
+:root {
+  /* ── Brand Colors ── */
+  --clr-primary:      #4A3267;   /* English Violet */
+  --clr-accent:       #DE638A;   /* Blush */
+  --clr-pink:         #F7B9C4;   /* Pink */
+  --clr-bg:           #F3D9E5;   /* Mimi Pink */
+  --clr-muted:        #C6BADE;   /* Thistle */
+
+  /* ── Event Colors ── */
+  --clr-exam:         #FFB3B3;   /* Light Red */
+  --clr-exam-border:  #E07070;
+  --clr-exam-text:    #8B0000;
+  --clr-holiday:      #B3F0C0;   /* Light Green */
+  --clr-holiday-border:#4CAF50;
+  --clr-holiday-text: #1B5E20;
+  --clr-academic:     #F5E6A0;   /* Creamish Gold */
+  --clr-academic-border:#C8A000;
+  --clr-academic-text:#5A4000;
+  --clr-personal:     #D4B8FF;   /* Soft Purple */
+  --clr-personal-border:#7C4DFF;
+  --clr-personal-text:#3D007A;
+
+  /* ── Surfaces ── */
+  --surface-1:        #FFFFFF;
+  --surface-2:        #FAF0F5;
+  --surface-3:        #F3D9E5;
+  --surface-glass:    rgba(255,255,255,0.72);
+  --surface-glass-dark: rgba(30,18,50,0.72);
+
+  /* ── Text ── */
+  --text-primary:     #1A0A2E;
+  --text-secondary:   #5A4070;
+  --text-muted:       #9B82B0;
+  --text-on-primary:  #FFFFFF;
+
+  /* ── Borders ── */
+  --border-color:     rgba(74,50,103,0.15);
+  --border-radius-sm: 8px;
+  --border-radius-md: 14px;
+  --border-radius-lg: 20px;
+  --border-radius-xl: 28px;
+  --border-radius-full: 9999px;
+
+  /* ── Shadows ── */
+  --shadow-sm:  0 1px 3px rgba(74,50,103,0.10), 0 1px 2px rgba(74,50,103,0.06);
+  --shadow-md:  0 4px 12px rgba(74,50,103,0.12), 0 2px 6px rgba(74,50,103,0.08);
+  --shadow-lg:  0 10px 30px rgba(74,50,103,0.16), 0 4px 12px rgba(74,50,103,0.10);
+  --shadow-xl:  0 20px 50px rgba(74,50,103,0.20);
+  --shadow-inner: inset 0 2px 6px rgba(74,50,103,0.10);
+
+  /* ── Spacing ── */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* ── Typography ── */
+  --font-sans:   'Outfit', 'Nunito', system-ui, sans-serif;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+
+  /* ── Transitions ── */
+  --transition-fast:  150ms ease;
+  --transition-base:  250ms ease;
+  --transition-slow:  400ms ease;
+
+  /* ── Sidebar ── */
+  --sidebar-width: 240px;
+  --header-height: 64px;
+
+  /* ── Z-index ── */
+  --z-sidebar: 100;
+  --z-header:  200;
+  --z-modal:   300;
+  --z-toast:   400;
+}
+
+/* ── Dark Mode ── */
+[data-theme="dark"] {
+  --clr-bg:           #1A0A2E;
+  --surface-1:        #251840;
+  --surface-2:        #2D1F4A;
+  --surface-3:        #3A2760;
+  --surface-glass:    rgba(37,24,64,0.85);
+  --text-primary:     #F0E8FF;
+  --text-secondary:   #C6BADE;
+  --text-muted:       #7B6A9E;
+  --border-color:     rgba(198,186,222,0.15);
+  --shadow-md:  0 4px 12px rgba(0,0,0,0.35);
+  --shadow-lg:  0 10px 30px rgba(0,0,0,0.45);
+  --clr-exam:         #7A2020;
+  --clr-exam-border:  #FF6B6B;
+  --clr-exam-text:    #FFB3B3;
+  --clr-holiday:      #1B5E20;
+  --clr-holiday-border:#66BB6A;
+  --clr-holiday-text: #B3F0C0;
+  --clr-academic:     #4A3800;
+  --clr-academic-border:#FFD54F;
+  --clr-academic-text:#F5E6A0;
+  --clr-personal:     #3D007A;
+  --clr-personal-border:#B388FF;
+  --clr-personal-text:#D4B8FF;
+}

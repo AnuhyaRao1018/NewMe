@@ -1,0 +1,101 @@
+/* ============================================================
+   RESPONSIVE — Mobile-first breakpoints
+   ============================================================ */
+
+/* ── Mobile: up to 767px ── */
+@media (max-width: 767px) {
+  :root {
+    --sidebar-width: 0px;
+    --header-height: 56px;
+  }
+
+  #app-sidebar {
+    transform: translateX(-260px);
+    width: 260px;
+  }
+  #app-sidebar.open {
+    transform: translateX(0);
+    box-shadow: var(--shadow-xl);
+  }
+  #app-main { margin-left: 0; }
+
+  .menu-toggle { display: flex; }
+
+  #app-content { padding: var(--space-4); }
+
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .grid-auto { grid-template-columns: 1fr; }
+
+  .calendar-toolbar { gap: var(--space-2); }
+  .cal-title { font-size: 1rem; min-width: 140px; }
+  .view-switcher { flex-wrap: wrap; }
+  .view-btn { padding: 5px 10px; font-size: 0.72rem; }
+
+  .month-grid { font-size: 0.75rem; }
+  .day-cell { min-height: 60px; padding: 2px; }
+  .day-number { font-size: 0.72rem; width: 20px; height: 20px; }
+  .day-event-chip { font-size: 0.55rem; padding: 1px 3px; }
+
+  .login-card { padding: var(--space-6); margin: var(--space-4); }
+  .login-brand h1 { font-size: 1.5rem; }
+
+  .modal { padding: var(--space-6); max-width: calc(100vw - 32px); }
+
+  .stat-card { padding: var(--space-4); }
+  .stat-value { font-size: 1.4rem; }
+
+  .section-header { flex-direction: column; align-items: flex-start; gap: var(--space-3); }
+  .section-title  { font-size: 1.1rem; }
+
+  #toast-container { bottom: 16px; right: 16px; left: 16px; }
+  .toast { min-width: unset; }
+
+  .filter-pills { flex-wrap: nowrap; overflow-x: auto; padding-bottom: var(--space-2); }
+}
+
+/* ── Tablet: 768px–1023px ── */
+@media (min-width: 768px) and (max-width: 1023px) {
+  :root { --sidebar-width: 200px; }
+
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+
+  #app-content { padding: var(--space-5); }
+}
+
+/* ── Desktop: 1024px+ ── */
+@media (min-width: 1024px) {
+  .grid-auto { grid-template-columns: repeat(auto-fill, minmax(300px,1fr)); }
+}
+
+/* ── Large: 1280px+ ── */
+@media (min-width: 1280px) {
+  .grid-4 { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* ── Sidebar overlay for mobile ── */
+.sidebar-overlay {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(26,10,46,0.5);
+  z-index: calc(var(--z-sidebar) - 1);
+}
+@media (max-width: 767px) {
+  .sidebar-overlay.active { display: block; }
+}
+
+/* ── Mobile nav bottom bar (optional enhancement) ── */
+@media (max-width: 480px) {
+  .month-grid { overflow-x: auto; }
+  .day-cell { min-height: 50px; }
+  .mascot { display: none; }
+
+  .week-grid { overflow-x: scroll; }
+}
+
+/* ── Print styles ── */
+@media print {
+  #app-sidebar, #app-header, .mascot-field { display: none !important; }
+  #app-main { margin-left: 0; }
+  .calendar-container { box-shadow: none; border: 1px solid #ccc; }
+}

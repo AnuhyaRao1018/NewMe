@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="AcadMe — Smart Academic Calendar & Student Reminder App. Never miss an exam, holiday or event again."/>
+  <meta name="theme-color" content="#4A3267"/>
+  <title>AcadMe — Smart Academic Calendar</title>
+
+  <!-- Preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/variables.css"/>
+  <link rel="stylesheet" href="css/base.css"/>
+  <link rel="stylesheet" href="css/components.css"/>
+  <link rel="stylesheet" href="css/calendar.css"/>
+  <link rel="stylesheet" href="css/animations.css"/>
+  <link rel="stylesheet" href="css/responsive.css"/>
+
+  <!-- PDF.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+  <style>
+    /* Critical inline for no-flash */
+    #app-layout { display: flex; min-height: 100vh; }
+    #app-layout.hidden { display: none; }
+    #login-view.hidden { display: none; }
+
+    /* Loading spinner */
+    .app-loading {
+      position: fixed; inset: 0; z-index: 9999;
+      background: linear-gradient(135deg, #4A3267, #DE638A);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      color: #fff; gap: 16px;
+    }
+    .app-loading .loader-icon { font-size: 4rem; animation: floatDrift 3s ease-in-out infinite; }
+    .app-loading .loader-text { font-size: 1.2rem; font-family: 'Outfit', sans-serif; opacity: 0.9; }
+    .app-loading .loader-sub  { font-size: 0.85rem; opacity: 0.65; }
+  </style>
+</head>
+
+<body>
+
+<!-- ══════════════════════════════════════
+     LOADING SCREEN
+══════════════════════════════════════ -->
+<div class="app-loading" id="app-loading">
+  <div class="loader-icon">🎓</div>
+  <div class="loader-text">AcadMe</div>
+  <div class="loader-sub">Loading your academic world...</div>
+</div>
+
+<!-- ══════════════════════════════════════
+     LOGIN PAGE
+══════════════════════════════════════ -->
+<div id="login-view" class="hidden"></div>
+
+<!-- ══════════════════════════════════════
+     MAIN APP LAYOUT
+══════════════════════════════════════ -->
+<div id="app-layout" class="hidden">
+
+  <!-- Floating mascots (background decoration) -->
+  <div class="mascot-field" aria-hidden="true">
+    <span class="mascot">🐰</span>
+    <span class="mascot">⏰</span>
+    <span class="mascot">⏳</span>
+    <span class="mascot">🐣</span>
+    <span class="mascot">🫶🏻</span>
+    <span class="mascot">✨</span>
+    <span class="mascot">🌸</span>
+    <span class="mascot">📚</span>
+    <span class="mascot">🎓</span>
+    <span class="mascot">💫</span>
+  </div>
+
+  <!-- Mobile sidebar overlay -->
+  <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+
+  <!-- SIDEBAR -->
+  <aside id="app-sidebar" role="navigation" aria-label="Main navigation">
+    <!-- Rendered by renderSidebar() -->
+  </aside>
+
+  <!-- MAIN CONTENT AREA -->
+  <div id="app-main">
+
+    <!-- HEADER -->
+    <header id="app-header" role="banner">
+      <!-- Rendered by renderHeader() -->
+    </header>
+
+    <!-- PAGE CONTENT -->
+    <main id="app-content" role="main" aria-live="polite">
+      <!-- Dynamic section content rendered here -->
+    </main>
+
+  </div><!-- /app-main -->
+
+</div><!-- /app-layout -->
+
+<!-- ══════════════════════════════════════
+     TOAST NOTIFICATIONS
+══════════════════════════════════════ -->
+<div id="toast-container" aria-live="assertive" aria-atomic="true"></div>
+
+<!-- ══════════════════════════════════════
+     APP SCRIPTS (ES Modules)
+══════════════════════════════════════ -->
+<script type="module">
+  // Hide loading screen once DOM + fonts are ready
+  document.fonts.ready.then(() => {
+    setTimeout(() => {
+      const loader = document.getElementById('app-loading');
+      if (loader) {
+        loader.style.opacity = '0';
+        loader.style.transition = 'opacity 0.5s ease';
+        setTimeout(() => loader.remove(), 500);
+      }
+    }, 600);
+  });
+</script>
+<script type="module" src="js/app.js"></script>
+
+</body>
+</html>
